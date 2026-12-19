@@ -172,14 +172,6 @@ The tests start an in-memory MongoDB (the first run downloads a MongoDB binary, 
 
 Latest test run: **3 test suites passed, 22/22 tests passed**.
 
-## Screenshots
-
-| Dashboard | Deployments |
-| --- | --- |
-|  |  |
-
-| Incident timeline | Incidents list |
-| --- | --- |
 |  |  |
 
 ## AI Development Experience (Code0)
