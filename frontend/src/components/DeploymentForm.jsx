@@ -9,7 +9,9 @@ export default function DeploymentForm({ deployment, onSave, onCancel }) {
     status: deployment?.status || 'pending',
     deployedBy: deployment?.deployedBy || '',
     notes: deployment?.notes || '',
-    deployedAt: toLocalInput(deployment?.deployedAt),
+    deployedAt: deployment
+      ? (deployment.deployedAt ? toLocalInput(deployment.deployedAt) : '')
+      : toLocalInput(),
   });
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -20,10 +22,14 @@ export default function DeploymentForm({ deployment, onSave, onCancel }) {
     if (!form.service.trim() || !form.version.trim() || !form.deployedBy.trim()) {
       return setError('Service, version and deployed by are required');
     }
+    if (!form.deployedAt) return setError('Please enter a valid deployment date and time');
+    const deployedAt = new Date(form.deployedAt);
+    if (Number.isNaN(deployedAt.getTime())) return setError('Please enter a valid deployment date and time');
+
     setBusy(true);
     setError('');
     try {
-      await onSave({ ...form, deployedAt: new Date(form.deployedAt).toISOString() });
+      await onSave({ ...form, deployedAt: deployedAt.toISOString() });
     } catch (err) {
       setError(err.message);
       setBusy(false);
