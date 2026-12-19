@@ -56,6 +56,7 @@ export default function IncidentDetail() {
 
       <div className="card">
         <p><strong>Service:</strong> {incident.service}</p>
+        {incident.assignee && <p><strong>Assignee:</strong> {incident.assignee}</p>}
         <p><strong>Opened:</strong> {formatDate(incident.createdAt)}</p>
         {incident.resolvedAt && <p><strong>Resolved:</strong> {formatDate(incident.resolvedAt)}</p>}
         <p className="muted">{incident.description || 'No description provided.'}</p>

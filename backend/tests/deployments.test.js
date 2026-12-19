@@ -32,6 +32,12 @@ describe('Deployments API', () => {
     expect(res.body.pages).toBe(1);
   });
 
+  test('caps the list limit at 50', async () => {
+    const res = await request(app).get('/api/deployments?limit=1000');
+    expect(res.status).toBe(200);
+    expect(res.body.limit).toBe(50);
+  });
+
   test('search is case-insensitive and safe with regex characters', async () => {
     await request(app).post('/api/deployments').send(valid);
     const ok = await request(app).get('/api/deployments?search=AUTH');

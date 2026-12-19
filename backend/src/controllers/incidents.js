@@ -4,7 +4,7 @@ const getPagination = require('../utils/pagination');
 const escapeRegex = require('../utils/escapeRegex');
 const { ApiError } = require('../middleware/error');
 
-const FIELDS = ['title', 'description', 'service', 'severity'];
+const FIELDS = ['title', 'description', 'service', 'assignee', 'severity'];
 const pick = (body) => Object.fromEntries(FIELDS.filter((f) => body[f] !== undefined).map((f) => [f, body[f]]));
 
 const findOr404 = async (id) => {

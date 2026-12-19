@@ -9,6 +9,22 @@ describe('Incidents API', () => {
     expect(res.status).toBe(201);
     expect(res.body.status).toBe('open');
     expect(res.body.timeline).toHaveLength(1);
+    expect(res.body.assignee).toBeUndefined();
+  });
+
+  test('saves and updates an optional assignee', async () => {
+    const created = await request(app).post('/api/incidents').send({ ...valid, assignee: 'Asha' });
+    expect(created.status).toBe(201);
+    expect(created.body.assignee).toBe('Asha');
+
+    const updated = await request(app).put(`/api/incidents/${created.body._id}`).send({ assignee: 'Mina' });
+    expect(updated.status).toBe(200);
+    expect(updated.body.assignee).toBe('Mina');
+  });
+
+  test('rejects an assignee longer than 60 characters', async () => {
+    const res = await request(app).post('/api/incidents').send({ ...valid, assignee: 'a'.repeat(61) });
+    expect(res.status).toBe(400);
   });
 
   test('rejects an incident without a title', async () => {

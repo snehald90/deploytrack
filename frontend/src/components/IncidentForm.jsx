@@ -4,6 +4,7 @@ export default function IncidentForm({ incident, onSave, onCancel }) {
   const [form, setForm] = useState({
     title: incident?.title || '',
     service: incident?.service || '',
+    assignee: incident?.assignee || '',
     severity: incident?.severity || 'medium',
     description: incident?.description || '',
   });
@@ -39,6 +40,7 @@ export default function IncidentForm({ incident, onSave, onCancel }) {
           </select>
         </label>
       </div>
+      <label>Assignee<input value={form.assignee} maxLength={60} onChange={set('assignee')} /></label>
       <label>Description<textarea rows={4} maxLength={1000} value={form.description} onChange={set('description')} /></label>
       <div className="actions">
         <button type="button" className="btn btn-ghost" onClick={onCancel}>Cancel</button>
