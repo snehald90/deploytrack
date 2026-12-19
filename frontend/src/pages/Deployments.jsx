@@ -4,6 +4,7 @@ import Badge from '../components/Badge.jsx';
 import Modal from '../components/Modal.jsx';
 import Pagination from '../components/Pagination.jsx';
 import DeploymentForm from '../components/DeploymentForm.jsx';
+import useDebounce from '../hooks/useDebounce.js';
 import { formatDate } from '../utils.js';
 
 export default function Deployments() {
@@ -15,11 +16,11 @@ export default function Deployments() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
 
-  // Debounce the search box so we don't call the API on every keystroke.
-  useEffect(() => {
-    const t = setTimeout(() => { setQuery(filters.search); setPage(1); }, 300);
-    return () => clearTimeout(t);
-  }, [filters.search]);
+  const applySearch = useCallback((search) => {
+    setQuery(search);
+    setPage(1);
+  }, []);
+  useDebounce(filters.search, applySearch);
 
   const load = useCallback(async () => {
     setError('');
